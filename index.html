@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prompt Copy Hub</title>
+<style>
+:root{--bg:#0b1020;--panel:#151d32;--muted:#aab5cc;--accent:#7c9cff;--line:#293653}
+*{box-sizing:border-box} body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#0b1020,#182544);color:#f5f7ff;min-height:100vh}
+header{text-align:center;padding:30px 16px 20px} h1{margin:0 0 8px;font-size:clamp(27px,5vw,38px)} header p{color:var(--muted);margin:0}
+main{width:min(900px,92%);margin:0 auto 45px} .toolbar{margin:18px 0} input{width:100%;padding:14px;border-radius:11px;border:1px solid var(--line);background:#0d1528;color:white;font-size:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 12px 35px #0004}
+.meta{font-size:13px;color:var(--muted);margin:7px 0 13px} .prompt{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;color:#e2e9f7;background:#0d1528;border:1px solid var(--line);padding:14px;border-radius:11px;max-height:360px;overflow:auto}
+button{margin-top:13px;border:0;border-radius:10px;padding:12px 17px;background:var(--accent);color:#081126;font-weight:700;font-size:15px;cursor:pointer} .empty{text-align:center;color:var(--muted);padding:25px} footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 15px 30px}
+</style>
+</head>
+<body>
+<header><h1>✨ Prompt Copy Hub</h1><p>Ready-made AI prompts — ek click mein copy karein.</p></header>
+<main>
+<div class="toolbar"><input id="search" type="search" placeholder="🔎 Prompt title ya category search karein..." oninput="filterPrompts()"></div>
+<section id="prompts">
+<article class="card" data-search="prompt 1 helicopter entry hero walk video cinematic action">
+<h2>PROMPT 1 – Helicopter Entry &amp; Hero Walk</h2>
+<div class="meta">Category: Video • Cinematic • Action • 10 Seconds</div>
+<div class="prompt" id="prompt1">PROMPT 1 – Helicopter Entry &amp; Hero Walk
+
+Create an ultra-realistic Hollywood action movie sequence.
+
+Duration: EXACTLY 10 seconds
+Format: Vertical 9:16
+Quality: 4K Ultra HD
+Style: Hollywood blockbuster cinematic action.
+
+CHARACTER IDENTITY LOCK
+
+Use the uploaded reference photo as the EXACT main character. Preserve original face, identity, facial structure, eyes, nose, lips, beard, hairstyle and skin tone. Absolutely no face regeneration or identity changes.
+
+Outfit: Premium white formal suit, black shirt, black belt, black sunglasses and black formal shoes.
+
+SCENE 1 (0–3 SEC): HELICOPTER ARRIVAL
+
+A powerful cinematic helicopter hovering over a rooftop helipad at dusk. Rotor blades spinning rapidly, strong wind blowing. Modern city skyline in the background. Dramatic low-angle camera movement.
+
+SCENE 2 (3–6 SEC): HERO REVEAL
+
+Camera smoothly moves towards the helicopter. Reveal the main character standing confidently beside it. His white suit moves naturally in the helicopter wind. Dramatic cinematic zoom-in.
+
+SCENE 3 (6–10 SEC): HERO WALK
+
+The man starts walking confidently towards the camera. Full-body tracking shot. Camera moves backward smoothly while keeping him centered. Natural walking movements, powerful personality and realistic cinematography.
+
+ENDING FRAME:
+At exactly 10 seconds, the man continues walking towards the camera. Helicopter remains behind him. Maintain the same camera angle and character position for the next video.
+
+No dialogue, no subtitles, no text. Realistic cinematic background music and helicopter sound effects.</div>
+<button onclick="copyPrompt('prompt1',this)">📋 Copy Prompt</button>
+</article>
+<article class="card" data-search="prompt 1 part 2 massive explosion final hero shot continuation cinematic action">
+<h2>PROMPT 1 – Part 2: Massive Explosion &amp; Final Hero Shot</h2>
+<div class="meta">Category: Video • Cinematic • Action • Continuation • 10 Seconds</div>
+<div class="prompt" id="prompt2">PROMPT 2 – Massive Explosion &amp; Final Hero Shot
+
+Create the continuation of the EXACT previous 10-second Hollywood action video.
+
+Duration: EXACTLY 10 seconds
+Format: Vertical 9:16
+Quality: 4K Ultra HD
+Style: Hollywood blockbuster action movie.
+
+STRICT CONTINUITY &amp; IDENTITY LOCK
+
+Use exactly the same main character from Part 1. Preserve original face, facial features, identity, hairstyle, beard, sunglasses, white suit, black shirt and body proportions.
+
+Same rooftop helipad, same helicopter, same city skyline, same lighting and same cinematic atmosphere.
+
+Start from the EXACT ending frame of Part 1.
+
+SCENE 1 (0–3 SEC): MASSIVE EXPLOSION
+
+While the man continues walking towards the camera, a spectacular cinematic explosion erupts behind the helicopter. Massive fireball, realistic flames, thick black smoke, sparks and flying debris. Dramatic slow-motion explosion. The man remains calm and keeps walking without looking back.
+
+SCENE 2 (3–7 SEC): POWERFUL HERO WALK
+
+The camera smoothly tracks backward as the man walks forward. Flames illuminate the background. Smoke moves naturally with the wind. Cinematic low-angle full-body tracking shot gradually transitions into a medium shot.
+
+SCENE 3 (7–10 SEC): FINAL HERO CLOSE-UP
+
+The camera slowly zooms towards the man&#x27;s face. He looks directly into the camera with a confident, fearless expression. Background filled with dramatic flames and smoke. Premium Hollywood orange cinematic lighting.
+
+End with a powerful cinematic hero close-up.
+
+VISUAL QUALITY
+
+Photorealistic explosions, realistic fire physics, volumetric smoke, cinematic motion blur, professional color grading, natural body movement.
+
+No face changes, no character duplication, no outfit changes, no artificial animation, no subtitles, no text.</div>
+<button onclick="copyPrompt('prompt2',this)">📋 Copy Part 2</button>
+</article>
+</section>
+<div class="empty" id="noResults" hidden>Koi matching prompt nahi mila.</div>
+</main>
+<footer>Prompt Copy Hub</footer>
+<script>
+function copyPrompt(id,button){
+ const text=document.getElementById(id).innerText;
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(text).then(()=>showCopied(button)).catch(()=>fallbackCopy(text,button));
+ }else{fallbackCopy(text,button);}
+}
+function fallbackCopy(text,button){
+ const area=document.createElement('textarea');area.value=text;document.body.appendChild(area);area.select();
+ try{document.execCommand('copy');showCopied(button);}catch(e){alert('Copy nahi ho paya. Prompt ko select karke copy karein.');}
+ area.remove();
+}
+function showCopied(button){const old=button.innerText;button.innerText='✓ Copied!';setTimeout(()=>button.innerText=old,1500);}
+function filterPrompts(){
+ const q=document.getElementById('search').value.toLowerCase();let visible=0;
+ document.querySelectorAll('#prompts .card').forEach(card=>{const match=(card.innerText+' '+card.dataset.search).toLowerCase().includes(q);card.hidden=!match;if(match)visible++;});
+ document.getElementById('noResults').hidden=visible!==0;
+}
+</script>
+</body>
+</html>
